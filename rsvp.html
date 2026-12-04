@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#FAF9F6">
+    <title>RSVP | Reuben &amp; Angelica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-layer" aria-hidden="true"></div>
+    <div class="frame-edge-mask" aria-hidden="true"></div>
+    <main class="rsvp-page">
+        <div class="rsvp-topbar">
+            <a class="back-button" href="index.html" aria-label="Back to save the date">BACK ↗</a>
+        </div>
+
+        <h1 class="rsvp-heading">Kindly Reply</h1>
+        <p class="rsvp-intro">Reuben Makarevich &amp; Angelica Gavralova<br>
+        Friday, August 6th, 2027 · Ferndale, Washington</p>
+
+        <!-- SETUP REQUIRED: replace EMAIL_ADDRESS and YOUR_GITHUB_PAGES_OR_DOMAIN_URL below. -->
+        <form class="rsvp-form" action="https://formsubmit.co/reubenangelica@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Wedding RSVP — Reuben & Angelica">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="true">
+            <input type="hidden" name="_next" value="https://reuben-angelica.com/confirmation.html">
+
+            <h2 class="form-section-title">Your details</h2>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="first-name">First name *</label>
+                    <input id="first-name" name="First name" autocomplete="given-name" required>
+                </div>
+                <div class="form-field">
+                    <label for="last-name">Last name *</label>
+                    <input id="last-name" name="Last name" autocomplete="family-name" required>
+                </div>
+                <div class="form-field full-width">
+                    <label for="phone">Phone number *</label>
+                    <input id="phone" name="Phone number" type="tel" autocomplete="tel" required>
+                </div>
+            </div>
+
+            <h2 class="form-section-title">Mailing address</h2>
+            <div class="form-grid">
+                <div class="form-field full-width">
+                    <label for="street">Street address *</label>
+                    <input id="street" name="Street address" autocomplete="address-line1" required>
+                </div>
+                <div class="form-field full-width">
+                    <label for="address-line-2">Apartment, suite, etc. (optional)</label>
+                    <input id="address-line-2" name="Address line 2" autocomplete="address-line2">
+                </div>
+                <div class="form-field">
+                    <label for="city">City *</label>
+                    <input id="city" name="City" autocomplete="address-level2" required>
+                </div>
+                <div class="form-field">
+                    <label for="state">State / Province *</label>
+                    <input id="state" name="State / Province" autocomplete="address-level1" required>
+                </div>
+                <div class="form-field">
+                    <label for="postal-code">ZIP / Postal code *</label>
+                    <input id="postal-code" name="ZIP / Postal code" autocomplete="postal-code" required>
+                </div>
+                <div class="form-field">
+                    <label for="country">Country *</label>
+                    <input id="country" name="Country" autocomplete="country-name" required>
+                </div>
+            </div>
+
+            <h2 class="form-section-title">Family members or spouse</h2>
+            <p class="form-note" style="margin:0 0 12px;text-align:left">Add any additional guests included in your reply. You can leave this section empty if you are replying for yourself only.</p>
+            <div class="family-list" id="family-list"></div>
+            <button class="add-member-button" id="add-member" type="button">+ ADD ANOTHER NAME</button>
+
+            <div class="form-field" style="margin-top:22px">
+                <label for="message">Additional note (optional)</label>
+                <textarea id="message" name="Additional note" placeholder="Anything you would like us to know"></textarea>
+            </div>
+
+            <button class="send-button" type="submit">SEND RSVP</button>
+            <p class="form-note">Your details will be sent privately to the couple.</p>
+        </form>
+    </main>
+
+    <script>
+    (() => {
+        const list = document.getElementById('family-list');
+        const addButton = document.getElementById('add-member');
+        let memberCount = 0;
+
+        function addMember() {
+            memberCount += 1;
+            const member = document.createElement('div');
+            member.className = 'family-member';
+
+            const firstWrap = document.createElement('div');
+            firstWrap.className = 'form-field';
+            const firstLabel = document.createElement('label');
+            firstLabel.className = 'family-member-label';
+            firstLabel.textContent = 'First name';
+            const firstInput = document.createElement('input');
+            firstInput.name = `Family member ${memberCount} - First name`;
+            firstInput.autocomplete = 'off';
+            firstInput.setAttribute('aria-label', `Family member ${memberCount} first name`);
+            firstWrap.append(firstLabel, firstInput);
+
+            const lastWrap = document.createElement('div');
+            lastWrap.className = 'form-field';
+            const lastLabel = document.createElement('label');
+            lastLabel.className = 'family-member-label';
+            lastLabel.textContent = 'Last name';
+            const lastInput = document.createElement('input');
+            lastInput.name = `Family member ${memberCount} - Last name`;
+            lastInput.autocomplete = 'off';
+            lastInput.setAttribute('aria-label', `Family member ${memberCount} last name`);
+            lastWrap.append(lastLabel, lastInput);
+
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'remove-member';
+            remove.textContent = 'REMOVE';
+            remove.setAttribute('aria-label', `Remove family member ${memberCount}`);
+            remove.addEventListener('click', () => member.remove());
+
+            member.append(firstWrap, lastWrap, remove);
+            list.append(member);
+            firstInput.focus();
+        }
+
+        addButton.addEventListener('click', addMember);
+    })();
+    </script>
+</body>
+</html>
