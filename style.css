@@ -544,3 +544,59 @@ body::before {
 body::after {
     z-index: 9;
 }
+
+
+/* Final spacing correction: keep form content comfortably inside the frame. */
+.rsvp-page {
+    width: min(100%, 680px);
+    padding: 24px 14px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .rsvp-page {
+        padding: 14px 14px;
+    }
+}
+
+/* Restore the finer frame inset while keeping the outside of it white. */
+body::before {
+    top: max(8px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: max(8px, env(safe-area-inset-left));
+}
+
+
+/* Match the white outside masks to the frame's exact 8px inset. */
+body::before {
+    top: max(8px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: max(8px, env(safe-area-inset-left));
+    z-index: 20;
+}
+.frame-edge-mask::before {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: max(8px, env(safe-area-inset-top));
+}
+.frame-edge-mask::after {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: max(8px, env(safe-area-inset-bottom));
+}
+.frame-edge-mask .mask-left {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: max(8px, env(safe-area-inset-left));
+}
+.frame-edge-mask .mask-right {
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: max(8px, env(safe-area-inset-right));
+}
