@@ -481,3 +481,66 @@ body.confirmation-page {
 body.confirmation-page .confirmation-content {
     margin-top: 0;
 }
+
+
+/* Final iPhone framing: white outside the frame, wallpaper only inside it. */
+body::before {
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: max(16px, env(safe-area-inset-left));
+    z-index: 20;
+}
+
+.frame-edge-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+    background: transparent;
+}
+
+.frame-edge-mask::before,
+.frame-edge-mask::after,
+.frame-edge-mask .mask-left,
+.frame-edge-mask .mask-right {
+    content: "";
+    position: absolute;
+    background: var(--paper);
+    background-image: none;
+    opacity: 1;
+    pointer-events: none;
+}
+
+.frame-edge-mask::before {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: max(16px, env(safe-area-inset-top));
+}
+
+.frame-edge-mask::after {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: max(16px, env(safe-area-inset-bottom));
+}
+
+.frame-edge-mask .mask-left {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: max(16px, env(safe-area-inset-left));
+}
+
+.frame-edge-mask .mask-right {
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: max(16px, env(safe-area-inset-right));
+}
+
+/* Keep the paper grain and the frame above the page content, but below the white masks. */
+body::after {
+    z-index: 9;
+}
