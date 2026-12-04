@@ -432,25 +432,9 @@ h1 sup {
 }
 
 
-/*
- * Keep scrolling content visually behind the fixed frame.
- * These narrow fixed strips reuse the same wallpaper and cover content before it
- * reaches the border, especially on short/narrow mobile screens.
- */
-body {
-    --frame-mask-size: 14px;
-}
-body .background-layer {
-    z-index: -1;
-}
-body::before {
-    /* Keep the original thin frame above the masking strips. */
-    z-index: 12;
-}
-body::after {
-    z-index: 11;
-    pointer-events: none;
-}
+
+
+/* Mask the areas outside the frame on mobile Safari while the page scrolls. */
 .frame-edge-mask {
     position: fixed;
     inset: 0;
@@ -458,17 +442,42 @@ body::after {
     pointer-events: none;
 }
 .frame-edge-mask::before,
-.frame-edge-mask::after {
+.frame-edge-mask::after,
+.frame-edge-mask .mask-side {
     content: "";
     position: absolute;
+    background: var(--paper);
+}
+.frame-edge-mask::before {
+    top: 0;
     left: 0;
     right: 0;
-    height: 8px;
-    background-image: url("./background.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    height: max(8px, env(safe-area-inset-top));
 }
-.frame-edge-mask::before { top: 0; }
-.frame-edge-mask::after { bottom: 0; }
+.frame-edge-mask::after {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: max(8px, env(safe-area-inset-bottom));
+}
+.frame-edge-mask .mask-left,
+.frame-edge-mask .mask-right {
+    top: 0;
+    bottom: 0;
+}
+.frame-edge-mask .mask-left {
+    left: 0;
+    width: max(8px, env(safe-area-inset-left));
+}
+.frame-edge-mask .mask-right {
+    right: 0;
+    width: max(8px, env(safe-area-inset-right));
+}
+body::before { z-index: 12; }
+body::after { z-index: 9; }
+body.confirmation-page {
+    place-items: start center;
+}
+body.confirmation-page .confirmation-content {
+    margin-top: 0;
+}
