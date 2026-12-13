@@ -124,6 +124,49 @@ header {
     white-space: nowrap;
 }
 
+/* Names enter from opposite sides on every page load, then ease smoothly to rest. */
+.person-name:first-child {
+    animation: name-enter-left 1.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform, opacity;
+}
+
+.person-name:last-child {
+    animation: name-enter-right 1.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform, opacity;
+}
+
+@keyframes name-enter-left {
+    from {
+        opacity: 0;
+        transform: translate3d(-72px, 0, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes name-enter-right {
+    from {
+        opacity: 0;
+        transform: translate3d(72px, 0, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .person-name:first-child,
+    .person-name:last-child {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        will-change: auto;
+    }
+}
+
 .ampersand {
     flex: 0 0 auto;
     font-size: 0.72em;
