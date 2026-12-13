@@ -305,25 +305,48 @@ h1 sup {
 }
 
 
-/* RSVP button on the save-the-date page */
+/* RSVP button: warm brown fill with a subtly inset ivory keyline. */
 .rsvp-link-wrap {
     display: flex;
     justify-content: center;
     margin-top: 14px;
 }
 .rsvp-button {
-    min-width: 112px;
+    position: relative;
+    min-width: 124px;
     text-align: center;
+    background-color: #514537;
+    color: #FAF9F6;
+    border: 1px solid #514537;
+    box-shadow: inset 0 0 0 1px rgba(250, 249, 246, 0.18);
+    outline: none;
+}
+
+/* The inner border sits a few pixels inside the button edge. */
+.rsvp-button::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid #FAF9F6;
+    border-radius: 1px;
+    pointer-events: none;
+}
+
+/* Keep the button brown and ivory on hover, press, and keyboard focus. */
+.rsvp-button:hover,
+.rsvp-button:focus,
+.rsvp-button:focus-visible,
+.rsvp-button:active {
     background-color: #514537;
     color: #FAF9F6;
     border-color: #514537;
 }
-
-.rsvp-button:hover,
 .rsvp-button:focus-visible {
-    background-color: #D8CDBB;
-    color: #171513;
-    border-color: #8B7B68;
+    outline: 2px solid #8B7B68;
+    outline-offset: 3px;
+}
+.rsvp-button:active {
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.18);
 }
 
 /* Shared RSVP-page layout */
