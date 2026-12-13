@@ -122,6 +122,13 @@ header {
     gap: 0.3em;
     line-height: 1.12;
     white-space: nowrap;
+    overflow: visible;
+}
+
+/* Keep the flourishes on script capitals (especially the G in Gavralova) inside the text box. */
+.person-name > span {
+    display: block;
+    padding-inline: 0.12em;
 }
 
 /* Names enter from opposite sides on every page load, then ease smoothly to rest. */
@@ -245,7 +252,7 @@ h1 sup {
         flex-direction: column;
         align-items: center;
         gap: 12px;
-        font-size: 13vw;
+        font-size: clamp(44px, 12.2vw, 64px);
         font-weight: 700;
         line-height: 1.2;
         -webkit-text-stroke: 0.5px currentColor;
@@ -307,6 +314,16 @@ h1 sup {
 .rsvp-button {
     min-width: 112px;
     text-align: center;
+    background-color: #514537;
+    color: #FAF9F6;
+    border-color: #514537;
+}
+
+.rsvp-button:hover,
+.rsvp-button:focus-visible {
+    background-color: #D8CDBB;
+    color: #171513;
+    border-color: #8B7B68;
 }
 
 /* Shared RSVP-page layout */
