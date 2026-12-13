@@ -326,7 +326,7 @@ h1 sup {
 .rsvp-button::after {
     content: "";
     position: absolute;
-    inset: 4px;
+    inset: 2px;
     border: 1px solid #FAF9F6;
     border-radius: 1px;
     pointer-events: none;
